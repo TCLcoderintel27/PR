@@ -4,130 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Hi Puppy! 🐶</title>
+<title>For My Puppy ❤️🐶</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: 'Comic Sans MS', cursive, sans-serif;
-    text-align: center;
-    background: linear-gradient(135deg, #ffb6d9, #b5e8ff, #fff4a8);
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ff758c,
+        #ffb199,
+        #fbc2eb,
+        #a18cd1
+    );
+    background-size: 400% 400%;
+    animation: backgroundMove 12s infinite alternate;
     min-height: 100vh;
-    color: #56346b;
+    text-align: center;
     overflow-x: hidden;
+    color: white;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
 }
 
 .container {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 25px;
-    background: rgba(255,255,255,0.85);
-    border-radius: 30px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+    padding: 55px 20px;
 }
 
 h1 {
-    font-size: 45px;
-    color: #ff4f9a;
-    text-shadow: 2px 3px #ffe06a;
+    font-size: clamp(30px, 7vw, 55px);
+    text-shadow: 0 0 20px #ff0055;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4081; }
+    to { text-shadow: 0 0 30px #ff0055; }
 }
 
 .subtitle {
-    font-size: 20px;
+    font-size: 21px;
+    margin-top: 20px;
 }
 
-.puppy {
-    font-size: 130px;
-    display: inline-block;
+.big-heart {
+    font-size: 100px;
+    margin: 30px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.puppy-icon {
+    font-size: 80px;
     animation: bounce 2s infinite;
-    cursor: pointer;
-    user-select: none;
 }
 
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-18px); }
+    50% { transform: translateY(-20px); }
 }
 
-.message {
-    background: #fff0b8;
-    padding: 15px;
-    border-radius: 20px;
-    font-size: 21px;
-    margin: 20px 0;
-    min-height: 65px;
+.card {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 25px;
+    padding: 30px;
+    max-width: 520px;
+    margin: 30px auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 18px;
+    line-height: 1.8;
 }
 
 button {
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
     border: none;
-    padding: 15px 22px;
-    margin: 8px;
-    border-radius: 25px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
     color: white;
-    box-shadow: 0 5px 0 rgba(0,0,0,0.15);
-    transition: transform 0.2s;
+    padding: 15px 25px;
+    margin: 12px;
+    font-size: 17px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(255,0,100,0.3);
 }
 
 button:hover {
-    transform: scale(1.08);
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ff0055;
 }
 
-button:active {
-    transform: scale(0.95);
+#loveLetter, #surprise, #secretMessage {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1.5s;
 }
 
-.feed { background: #ff914d; }
-.pet { background: #ff5fa2; }
-.play { background: #8a72e8; }
-.sleep { background: #5274d9; }
-.surprise { background: #25b99a; }
-
-.progress {
-    width: 85%;
-    height: 25px;
-    background: #e5dff0;
-    border-radius: 20px;
-    margin: 15px auto;
-    overflow: hidden;
-}
-
-.bar {
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, #ff8a65, #ffdf55);
-    transition: width 0.4s;
-}
-
-.stars {
-    font-size: 30px;
-    margin: 15px;
-}
-
-.footer {
-    margin-top: 25px;
-    font-size: 14px;
-}
-
-@media (max-width: 500px) {
-    .container {
-        margin: 15px;
-        padding: 15px;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
     }
-
-    h1 { font-size: 35px; }
-    .puppy { font-size: 100px; }
-
-    button {
-        font-size: 15px;
-        padding: 12px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#answer {
+    font-size: 24px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 20px;
+    font-size: 17px;
 }
 </style>
 </head>
@@ -136,150 +170,276 @@ button:active {
 
 <div class="container">
 
-    <h1>🌈 HI PUPPY! 🐶</h1>
+    <h1>❤️ Heyyyy My Puppy! 🐶❤️</h1>
 
     <p class="subtitle">
-        Welcome to my magical puppy world!
+        My cutest girl, this little world is made just for YOU! 💕
     </p>
 
-    <div class="stars">
-        ⭐ 🌸 🌈 💖 ⭐
+    <div class="puppy-icon">🐶</div>
+    <div class="big-heart">❤️</div>
+
+    <div class="card">
+        <h2>💕 To My Sweetest Puppy 💕</h2>
+
+        <p>
+            Hey Puppy! 🥹❤️
+            <br><br>
+            Do you know something?
+            <br><br>
+            Out of all the people in this big world,
+            my heart somehow found its favorite person.
+            <br><br>
+            And guess what?
+            <br><br>
+            <strong>IT'S YOU, MY PUPPY! 🐶💕</strong>
+            <br><br>
+            Your smile is my happiness.
+            Your voice is my comfort.
+            Your presence is my favorite feeling.
+            <br><br>
+            You're not just special to me...
+            <br>
+            You're my whole little universe. 🌎❤️
+        </p>
     </div>
 
-    <div class="puppy" id="puppy" onclick="petPuppy()">
-        🐶
+    <div class="card">
+
+        <h2>💌 A Secret Love Letter for Puppy</h2>
+
+        <p>
+            Puppy, someone has written something
+            straight from the heart for you...
+        </p>
+
+        <button onclick="openLetter()">
+            💌 Open Your Love Letter
+        </button>
+
+        <div id="loveLetter">
+
+            <h2>❤️ My Dearest Puppy ❤️</h2>
+
+            <p>
+                My sweet little Puppy,
+                <br><br>
+                Sometimes I sit and wonder how
+                one person can become so important
+                in someone's life.
+                <br><br>
+                And then I think about you.
+                <br><br>
+                Puppy, you make my ordinary days
+                feel extraordinary.
+                <br><br>
+                Even the smallest conversations
+                with you become my favorite memories.
+                <br><br>
+                I love your cute little moods,
+                your silly moments,
+                your beautiful smile,
+                and everything that makes you YOU.
+                <br><br>
+                If I could make one wish,
+                it would be to see you happy
+                every single day.
+                <br><br>
+                No matter how many people
+                I meet in this world,
+                nobody could ever replace
+                my special Puppy.
+                <br><br>
+                In every universe,
+                in every lifetime,
+                I would still choose you.
+                <br><br>
+                <strong>
+                I LOVE YOU, MY PUPPY! 🐶❤️
+                </strong>
+                <br><br>
+                Forever yours,
+                <br>
+                Your favorite human 💕
+            </p>
+
+        </div>
     </div>
 
-    <h2>Meet Coco!</h2>
+    <div class="card">
 
-    <div class="message" id="message" aria-live="polite">
-        Woof Woof! 🐾 Let's be best friends!
+        <h2>🎁 Puppy Has a Surprise!</h2>
+
+        <p>
+            Hey Puppy! 🐶
+            <br>
+            Close your eyes for 3 seconds...
+            <br><br>
+            1... 2... 3...
+            <br><br>
+            Now click below! 😘
+        </p>
+
+        <button onclick="showSurprise()">
+            🎀 Open My Surprise
+        </button>
+
+        <div id="surprise">
+            <h2>🌹 SURPRISE PUPPYYYY! 🌹</h2>
+
+            <p>
+                You are my sunshine ☀️
+                <br>
+                My favorite smile 🥰
+                <br>
+                My cutest headache 😂
+                <br>
+                My happiness 💕
+                <br>
+                And my favorite person forever! ❤️
+                <br><br>
+                <strong>
+                Sending you 1000000 virtual kisses!
+                😘😘😘
+                </strong>
+            </p>
+        </div>
     </div>
 
-    <h3>💖 Coco's Happiness</h3>
+    <div class="card">
 
-    <div class="progress">
-        <div class="bar" id="bar"></div>
+        <h2>🐶 A Little Secret About Puppy</h2>
+
+        <p>
+            Want to know who the cutest girl
+            in the entire universe is?
+        </p>
+
+        <button onclick="showSecret()">
+            🔍 Reveal the Cutest Girl
+        </button>
+
+        <div id="secretMessage">
+
+            <h2>🥁 Drumroll Please...</h2>
+
+            <div class="puppy-icon">🐶</div>
+
+            <p>
+                IT'S YOUUUUU PUPPYYYY! 😍❤️
+                <br><br>
+                Officially certified as:
+                <br><br>
+                🏆 World's Cutest Girlfriend
+                <br>
+                🏆 Best Smile Award
+                <br>
+                🏆 Owner of My Heart
+                <br><br>
+                No competition allowed! 😂💕
+            </p>
+        </div>
     </div>
 
-    <p id="happiness">50% Happy 😊</p>
+    <div class="card">
 
-    <h2>🎮 Let's Have Fun!</h2>
+        <h2>💍 One Important Question, Puppy...</h2>
 
-    <button class="feed" onclick="feedPuppy()">
-        🦴 Feed Me
-    </button>
+        <p>
+            My adorable Puppy... 🥹
+            <br><br>
+            Will you be my favorite person
+            forever and ever? ❤️
+        </p>
 
-    <button class="pet" onclick="petPuppy()">
-        ❤️ Pet Me
-    </button>
+        <button onclick="sayYes()">
+            YESSS ❤️
+        </button>
 
-    <button class="play" onclick="playPuppy()">
-        🎾 Play
-    </button>
+        <button onclick="sayOfCourse()">
+            OBVIOUSLY SILLY! 🐶💕
+        </button>
 
-    <button class="sleep" onclick="sleepPuppy()">
-        🌙 Sleep
-    </button>
+        <div id="answer"></div>
 
-    <button class="surprise" onclick="surprise()">
-        🎁 Surprise
-    </button>
-
-    <div class="stars" id="decoration">
-        🌟 🐾 🌟
     </div>
 
-    <div class="footer">
-        Made with ❤️ for little puppy lovers!
-    </div>
+    <footer>
+        🐶 Made Only for My Puppy ❤️
+        <br><br>
+        You + Me = My Favorite Love Story 💕
+        <br><br>
+        Forever Your Human 😘
+    </footer>
 
 </div>
 
 <script>
 
-let happiness = 50;
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
 
-function updateHappiness(amount) {
-    happiness = Math.max(0, Math.min(100, happiness + amount));
+    const hearts = [
+        "❤️","💕","💖","💗","🌸","✨","🐶","😘"
+    ];
 
-    document.getElementById("bar").style.width =
-        happiness + "%";
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
 
-    document.getElementById("happiness").innerText =
-        happiness + "% Happy 😊";
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random() * 25 + 15) + "px";
+
+    const duration = Math.random() * 4 + 4;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
 }
 
-function speak(text) {
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+setInterval(createHeart, 400);
 
-        let voice = new SpeechSynthesisUtterance(text);
-        voice.pitch = 1.5;
-        voice.rate = 0.9;
-
-        window.speechSynthesis.speak(voice);
+function createCelebration() {
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createHeart, i * 70);
     }
 }
 
-function feedPuppy() {
-    document.getElementById("message").innerText =
-        "Yummy yummy! lest's go puppy! 🦴😋";
-
-    document.getElementById("puppy").innerText = "🐕";
-
-    updateHappiness(15);
-    speak("Yummy yummy! lest's go puppy!");
+function openLetter() {
+    document.getElementById("loveLetter").style.display = "block";
+    createCelebration();
 }
 
-function petPuppy() {
-    document.getElementById("message").innerText =
-        "Awww! I love you puppy! ❤️🐾";
-
-    document.getElementById("puppy").innerText = "🐶";
-
-    updateHappiness(10);
-    speak("Awww! I love you puppy! ");
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    createCelebration();
 }
 
-function playPuppy() {
-    document.getElementById("message").innerText =
-        "Ok bujji puppy 🎾";
-
-    document.getElementById("puppy").innerText = "🐕";
-
-    updateHappiness(20);
-    speak("Ok bujji puppy");
+function showSecret() {
+    document.getElementById("secretMessage").style.display = "block";
+    createCelebration();
 }
 
-function sleepPuppy() {
-    document.getElementById("message").innerText =
-        "Good night, my puppy! 😴💤";
+function sayYes() {
+    document.getElementById("answer").innerHTML =
+        "YAYYYYY PUPPYYYY!! 🥹❤️<br>" +
+        "You just made your human the happiest person alive! 💕";
 
-    document.getElementById("puppy").innerText = "😴";
-
-    updateHappiness(5);
-    speak("Good night, my puppy!");
+    createCelebration();
 }
 
-function surprise() {
-    let surprises = [
-        "🎉 You are Coco's BEST friend!",
-        "💖 You are Coco's BEST friend!"
-    ];
+function sayOfCourse() {
+    document.getElementById("answer").innerHTML =
+        "HEHEHE I KNEW IT PUPPY! 😍🐶<br>" +
+        "Now you're stuck with unlimited hugs and kisses! 😘❤️";
 
-    let random = Math.floor(Math.random() * surprises.length);
-
-    document.getElementById("message").innerText =
-        surprises[random];
-
-    document.getElementById("decoration").innerText =
-        "🎊 🎉 ✨ 💖 🎊";
-
-    document.getElementById("puppy").innerText = "🐶";
-
-    updateHappiness(10);
-    speak("You are Coco's BEST friend!");
+    createCelebration();
 }
 
 </script>
